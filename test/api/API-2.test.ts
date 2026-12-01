@@ -47,4 +47,18 @@ describe("API-2: タスクの作成", () => {
     expect(await contractErrors(res.clone(), "post", "/todos")).toEqual([]);
     expect(await res.json()).toMatchObject({ code: "VALIDATION_ERROR" });
   });
+
+  it("API-2: 要求本文が JSON でないとき 400 と Error を返す", async () => {
+    const { app } = appWithDb();
+    const res = await app.request(
+      new Request("http://localhost/todos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{",
+      }),
+    );
+    expect(res.status).toBe(400);
+    expect(await contractErrors(res.clone(), "post", "/todos")).toEqual([]);
+    expect(await res.json()).toMatchObject({ code: "VALIDATION_ERROR" });
+  });
 });
