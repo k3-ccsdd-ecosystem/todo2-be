@@ -1,6 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Hono } from "hono";
-import { createTodo, listTodos, updateTodo } from "../services/todos.ts";
+import { createTodo, deleteTodo, listTodos, updateTodo } from "../services/todos.ts";
 
 /** /todos のルート */
 export function createTodoRoutes(db: DatabaseSync) {
@@ -35,6 +35,17 @@ export function createTodoRoutes(db: DatabaseSync) {
           return c.json({ code: "NOT_FOUND", message: "指定されたタスクが見つかりません" }, 404);
         }
         return c.json(todo);
+      })
+      // DELETE /todos/{todoId}: タスクの削除（API-4 / SEQ-4）
+      .delete("/:todoId", (c) => {
+        const todoId = Number(c.req.param("todoId"));
+        // ルート → サービス → リポジトリ → データベース
+        const deleted = deleteTodo(db, todoId);
+        // 対象なしなら 404、対象ありなら 204（応答本文なし）（SEQ-4）
+        if (!deleted) {
+          return c.json({ code: "NOT_FOUND", message: "指定されたタスクが見つかりません" }, 404);
+        }
+        return c.body(null, 204);
       })
   );
 }
