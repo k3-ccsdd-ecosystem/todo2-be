@@ -52,6 +52,9 @@ describe("API-3: タスクの完了状態の更新", () => {
       todoTitle: "資料を提出する",
       todoCompleted: false,
     });
+    // データベースにも反映されている
+    const rows = db.prepare("SELECT todoCompleted FROM todos WHERE todoId = ?").all(todoId);
+    expect(rows).toEqual([{ todoCompleted: 0 }]);
   });
 
   it("API-3: 対象のタスクが無いとき 404 と Error を返す", async () => {
