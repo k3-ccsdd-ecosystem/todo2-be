@@ -2,6 +2,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { createHealthRoutes } from "./routes/health.ts";
+import { createTodoRoutes } from "./routes/todos.ts";
 
 export type AppOptions = {
   db: DatabaseSync;
@@ -13,5 +14,6 @@ export function createApp({ db, corsOrigins }: AppOptions) {
   const app = new Hono();
   app.use("*", cors({ origin: corsOrigins }));
   app.route("/health", createHealthRoutes(db));
+  app.route("/todos", createTodoRoutes(db));
   return app;
 }

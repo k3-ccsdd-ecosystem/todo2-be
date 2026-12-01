@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 5,
+  "gate": "GATE-5",
+  "title": "BE 完了",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-01T12:23:28.316Z",
+  "commit": "1d3dc9ced2574edeb23e2c8b5ebde9e891247d94",
+  "dirty": false,
+  "rules": "stage-5.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 14,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "inputs:4-2",
+      "title": "4-2 入力記録",
+      "subitem": "4-2",
+      "target": "docs/04-api/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:sequences",
+      "title": "5-1 シーケンス図・データフロー",
+      "subitem": "5-1",
+      "target": "docs/05-backend/sequences.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:persistence",
+      "title": "5-2 永続化設計",
+      "subitem": "5-2",
+      "target": "docs/05-backend/persistence.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:api-test-results",
+      "title": "5-5 API テスト結果",
+      "subitem": "5-5",
+      "target": "docs/05-backend/api-test-results.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:local-run",
+      "title": "5-6 ローカル実行手順",
+      "subitem": "5-6",
+      "target": "docs/05-backend/local-run.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:runtime-requirements",
+      "title": "5-7 実行環境要件",
+      "subitem": "5-7",
+      "target": "docs/05-backend/runtime-requirements.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:api-sequence",
+      "title": "全 API にシーケンス",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:sequence-api",
+      "title": "全シーケンスが API を参照",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:entity-sequence",
+      "title": "全エンティティを読み書き",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:entity-schema",
+      "title": "全エンティティにスキーマ",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:api-test",
+      "title": "全 API に試験の結果",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "SEQ": [
+      "SEQ-1",
+      "SEQ-2",
+      "SEQ-3",
+      "SEQ-4"
+    ],
+    "ENT": [
+      "ENT-1"
+    ],
+    "API": [
+      "API-1",
+      "API-2",
+      "API-3",
+      "API-4"
+    ]
+  }
+}
