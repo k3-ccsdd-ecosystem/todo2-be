@@ -52,3 +52,9 @@ export function updateTodoCompleted(
     todoCompleted: row.todoCompleted === 1,
   };
 }
+
+/** タスクを削除する。削除できたら true、対象が無ければ false を返す */
+export function deleteTodoById(db: DatabaseSync, todoId: number): boolean {
+  const result = db.prepare("DELETE FROM todos WHERE todoId = ?").run(todoId);
+  return result.changes > 0;
+}
