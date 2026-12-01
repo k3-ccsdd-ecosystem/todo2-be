@@ -18,3 +18,15 @@ export function findAllTodos(db: DatabaseSync): Todo[] {
     todoCompleted: row.todoCompleted === 1,
   }));
 }
+
+/** タスクを未完了（0）で書き込み、作成したタスクを返す */
+export function insertTodo(db: DatabaseSync, todoTitle: string): Todo {
+  const result = db
+    .prepare("INSERT INTO todos (todoTitle, todoCompleted) VALUES (?, ?)")
+    .run(todoTitle, 0);
+  return {
+    todoId: Number(result.lastInsertRowid),
+    todoTitle,
+    todoCompleted: false,
+  };
+}
