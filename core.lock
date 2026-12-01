@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "type": "be",
   "source": "git@github.com:k3-ccsdd-ecosystem/core.git",
-  "ref": "a7202c78f5366768e13f5cb59ab7aa5d46faa2d5",
-  "commit": "a7202c78f5366768e13f5cb59ab7aa5d46faa2d5",
-  "syncedAt": "2026-11-30T13:37:48.977Z",
+  "ref": "main",
+  "commit": "6a9af6862b4da833ae256fc5c6ca0a63a4087579",
+  "syncedAt": "2026-12-01T07:44:03.279Z",
   "files": [
     {
       "path": ".ccsdd/docs/gate-checker.md",
@@ -14,7 +14,7 @@
     {
       "path": ".ccsdd/docs/gates.md",
       "source": "docs/gates.md",
-      "sha256": "f28470b3b173d3c843bcaab2dfa3b6406d8fa21d19082296d0527c6ab4d8c1ed"
+      "sha256": "6a1f7d7addaabc398a3389a7b94af2706b4bfa00da0cb978ac9a53cc9e63ae3e"
     },
     {
       "path": ".ccsdd/docs/ids.md",
@@ -29,7 +29,7 @@
     {
       "path": ".ccsdd/docs/stages/README.md",
       "source": "docs/stages/README.md",
-      "sha256": "f610c072a3255735937679a4e8e2ca4a60913d6cc8a534d506344be0847e5d6f"
+      "sha256": "c1dde6121e6ca9a4c9a010811d0fb52684b678b54866c42c82a67bb4cacb57f1"
     },
     {
       "path": ".ccsdd/docs/stages/stage-01.md",
@@ -44,7 +44,7 @@
     {
       "path": ".ccsdd/docs/stages/stage-03.md",
       "source": "docs/stages/stage-03.md",
-      "sha256": "1e47f6fb0bb982559c82c04deab36406ec3870f0d381714384a57dc0af394256"
+      "sha256": "a8785d71353684637b2796c896b4d48376f8fffaa4c2da03845bb8c2fd91bdb4"
     },
     {
       "path": ".ccsdd/docs/stages/stage-04.md",
@@ -89,7 +89,7 @@
     {
       "path": ".ccsdd/gate-checker/rules/stage-3.json",
       "source": "gate-checker/rules/stage-3.json",
-      "sha256": "d2d83622a66ec19cc5012a63be654ce3305f9995832b8b82f71c009fcd8c6a3f"
+      "sha256": "90539257ca49c9dfb38ae701316cadfea540327c17f508b2281908608eb6c444"
     },
     {
       "path": ".ccsdd/gate-checker/rules/stage-4.json",
@@ -190,12 +190,12 @@
     {
       "path": ".claude/agents/reviewer.md",
       "source": "claude/agents/reviewer.md",
-      "sha256": "22518f33ab443587693689758ff1bc9a750a369ec8522f499e1858d3e0af3e4b"
+      "sha256": "6f5177f1bdfffc96c2925b32930e5375621309646f6635e1986fb3b66e69fed4"
     },
     {
       "path": ".claude/rules/commands.md",
       "source": "claude/rules/commands.md",
-      "sha256": "454a0a218497eb07baec679e09a7fa4d4ed842c52b7497dae149ba6536b62a08"
+      "sha256": "59802808ae3a013989a80318ac75fde6525cd906926a0819efa6df953e287ea4"
     },
     {
       "path": ".claude/rules/delegation.md",
@@ -205,7 +205,7 @@
     {
       "path": ".claude/rules/documents.md",
       "source": "claude/rules/documents.md",
-      "sha256": "2e5dadddcd9bff758075d016d7706d37388d7aa815a168b6953d6bba0dd3dab6"
+      "sha256": "86199d08a2f27e18f19010c422052926df43a2983a937cee979f11a5dabf9a65"
     },
     {
       "path": ".claude/rules/git-issue-pr.md",
