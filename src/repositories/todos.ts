@@ -30,3 +30,25 @@ export function insertTodo(db: DatabaseSync, todoTitle: string): Todo {
     todoCompleted: false,
   };
 }
+
+/** タスクの完了状態を更新し、更新後のタスクを返す。対象が無ければ null を返す */
+export function updateTodoCompleted(
+  db: DatabaseSync,
+  todoId: number,
+  todoCompleted: boolean,
+): Todo | null {
+  const result = db
+    .prepare("UPDATE todos SET todoCompleted = ? WHERE todoId = ?")
+    .run(todoCompleted ? 1 : 0, todoId);
+  if (result.changes === 0) {
+    return null;
+  }
+  const row = db
+    .prepare("SELECT todoId, todoTitle, todoCompleted FROM todos WHERE todoId = ?")
+    .get(todoId) as { todoId: number; todoTitle: string; todoCompleted: number };
+  return {
+    todoId: Number(row.todoId),
+    todoTitle: String(row.todoTitle),
+    todoCompleted: row.todoCompleted === 1,
+  };
+}
