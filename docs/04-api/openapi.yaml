@@ -1,0 +1,180 @@
+openapi: 3.1.0
+info:
+  title: "個人用 ToDo アプリ API"
+  version: "1.0.0"
+servers:
+  - url: http://localhost
+    description: ローカル
+security: []
+paths:
+  /todos:
+    get:
+      operationId: listTodos
+      x-ccsdd-id: API-1
+      x-ccsdd-refs: ["DRQ-1"]
+      summary: タスク一覧の取得
+      responses:
+        "200":
+          description: 登録済みのタスクの一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Todo"
+              examples:
+                タスク一覧:
+                  value:
+                    - todoId: 1
+                      todoTitle: 牛乳を買う
+                      todoCompleted: false
+                    - todoId: 2
+                      todoTitle: 資料を提出する
+                      todoCompleted: true
+    post:
+      operationId: createTodo
+      x-ccsdd-id: API-2
+      x-ccsdd-refs: ["DRQ-2"]
+      summary: タスクの作成
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoCreate"
+            examples:
+              作成するタスク:
+                value:
+                  todoTitle: 牛乳を買う
+      responses:
+        "201":
+          description: 作成したタスク
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+              examples:
+                作成したタスク:
+                  value:
+                    todoId: 1
+                    todoTitle: 牛乳を買う
+                    todoCompleted: false
+        "400":
+          $ref: "#/components/responses/BadRequest"
+  /todos/{todoId}:
+    patch:
+      operationId: updateTodo
+      x-ccsdd-id: API-3
+      x-ccsdd-refs: ["DRQ-3"]
+      summary: タスクの完了状態の更新
+      parameters:
+        - name: todoId
+          in: path
+          required: true
+          description: 更新するタスクの識別子
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TodoUpdate"
+            examples:
+              完了にする:
+                value:
+                  todoCompleted: true
+      responses:
+        "200":
+          description: 更新したタスク
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Todo"
+              examples:
+                更新したタスク:
+                  value:
+                    todoId: 1
+                    todoTitle: 牛乳を買う
+                    todoCompleted: true
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      operationId: deleteTodo
+      x-ccsdd-id: API-4
+      x-ccsdd-refs: ["DRQ-4"]
+      summary: タスクの削除
+      parameters:
+        - name: todoId
+          in: path
+          required: true
+          description: 削除するタスクの識別子
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: 削除が完了した（応答本文なし）
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  schemas:
+    Todo:
+      type: object
+      required: ["todoId", "todoTitle", "todoCompleted"]
+      properties:
+        todoId:
+          type: integer
+          description: タスクの識別子
+        todoTitle:
+          type: string
+          description: タスクの名前
+        todoCompleted:
+          type: boolean
+          description: タスクが完了か未完了か
+    TodoCreate:
+      type: object
+      required: ["todoTitle"]
+      properties:
+        todoTitle:
+          type: string
+          description: 追加するタスクのタスク名
+    TodoUpdate:
+      type: object
+      required: ["todoCompleted"]
+      properties:
+        todoCompleted:
+          type: boolean
+          description: タスクが完了か未完了か
+    Error:
+      type: object
+      required: ["code", "message"]
+      properties:
+        code:
+          type: string
+          description: エラーの種別を表す識別子
+        message:
+          type: string
+          description: 人が読めるエラーの説明
+  responses:
+    BadRequest:
+      description: 入力検証の違反
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            入力検証の違反:
+              value:
+                code: VALIDATION_ERROR
+                message: タスク名を入力してください
+    NotFound:
+      description: 対象が無い
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            対象が無い:
+              value:
+                code: NOT_FOUND
+                message: 指定されたタスクが見つかりません

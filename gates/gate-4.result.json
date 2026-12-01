@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "tool": {
+    "name": "gate-checker",
+    "version": "0.1.0"
+  },
+  "stage": 4,
+  "gate": "GATE-4",
+  "title": "契約承認",
+  "mode": "artifacts",
+  "checkedAt": "2026-12-01T07:59:18.229Z",
+  "commit": "ea0694b5f118a28725e52d0332fd99b657b7c5ea",
+  "dirty": false,
+  "rules": "stage-4.json",
+  "passed": true,
+  "artifactsPassed": true,
+  "decision": null,
+  "summary": {
+    "checks": 13,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "checks": [
+    {
+      "id": "inputs:4-2",
+      "title": "4-2 入力記録",
+      "subitem": "4-2",
+      "target": "docs/04-api/inputs.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:data-model",
+      "title": "4-3 データモデル概形",
+      "subitem": "4-3",
+      "target": "docs/04-api/data-model.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:auth-errors",
+      "title": "4-4 認証方式・エラー規約",
+      "subitem": "4-4",
+      "target": "docs/04-api/auth-errors.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "openapi:openapi",
+      "title": "4-5 openapi.yaml",
+      "subitem": "4-5",
+      "target": "docs/04-api/openapi.yaml",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "artifact:contract-check",
+      "title": "4-6 検証結果",
+      "subitem": "4-6",
+      "target": "docs/04-api/contract-check.md",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:format",
+      "title": "ID の形式",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:duplicate",
+      "title": "ID の重複",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "ids:unresolved",
+      "title": "ID 参照の解決",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:drq-entity",
+      "title": "全データ要求にエンティティ",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:entity-drq",
+      "title": "全エンティティがデータ要求に対応",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:drq-api",
+      "title": "全データ要求に API",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:drq-contract",
+      "title": "全データ要求が対応表にある",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "consistency:contract-openapi",
+      "title": "対応表と openapi.yaml の一致",
+      "subitem": "4-6",
+      "target": "docs/04-api/contract-check.md",
+      "status": "pass",
+      "findings": []
+    }
+  ],
+  "ids": {
+    "ENT": [
+      "ENT-1"
+    ],
+    "API": [
+      "API-1",
+      "API-2",
+      "API-3",
+      "API-4"
+    ]
+  }
+}
