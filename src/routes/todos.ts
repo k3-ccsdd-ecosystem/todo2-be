@@ -33,7 +33,7 @@ export function createTodoRoutes(db: DatabaseSync) {
         const todo = updateTodo(db, todoId, todoCompleted);
         // 対象なしなら 404、対象ありなら 200（SEQ-3）
         if (todo === null) {
-          return c.json({ code: "NOT_FOUND", message: "指定されたタスクが見つかりません" }, 404);
+          return c.json(errorBody("NOT_FOUND", "指定されたタスクが見つかりません"), 404);
         }
         return c.json(todo);
       })
