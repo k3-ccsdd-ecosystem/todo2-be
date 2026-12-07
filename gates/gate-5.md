@@ -4,16 +4,16 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 4-2 入力記録 | `docs/04-api/inputs.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
-| 5-1 シーケンス図・データフロー | `docs/05-backend/sequences.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
-| 5-2 永続化設計 | `docs/05-backend/persistence.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
-| 5-5 API テスト結果 | `docs/05-backend/api-test-results.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
-| 5-6 ローカル実行手順 | `docs/05-backend/local-run.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
-| 5-7 実行環境要件 | `docs/05-backend/runtime-requirements.md` | 1d3dc9ced2574edeb23e2c8b5ebde9e891247d94 |
+| 4-2 入力記録 | `docs/04-api/inputs.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
+| 5-1 シーケンス図・データフロー | `docs/05-backend/sequences.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
+| 5-2 永続化設計 | `docs/05-backend/persistence.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
+| 5-5 API テスト結果 | `docs/05-backend/api-test-results.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
+| 5-6 ローカル実行手順 | `docs/05-backend/local-run.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
+| 5-7 実行環境要件 | `docs/05-backend/runtime-requirements.md` | c0d3037aff9dba471bee935c62f0378d0cacf9e4 |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-01T12:23:28.316Z
+- 実行日時: 2026-12-07T17:46:01.646Z
 - ツール: gate-checker 0.1.0
 - 結果: 合格
 - 生データ: `gates/gate-5.result.json`
@@ -34,24 +34,23 @@
 | 全エンティティを読み書き | 合格 | なし |
 | 全エンティティにスキーマ | 合格 | なし |
 | 全 API に試験の結果 | 合格 | なし |
+| 全 API に呼び出しの例 | 合格 | なし |
 
 ### AI レビューの所見
 
-重大度「高」「中」の指摘はなし。重大度「低」の所見は次の 3 件。
+重大度「高」の指摘はなし。重大度「中」の所見は次の 1 件。
 
-- `docs/05-backend/local-run.md` の「参照元」に、テンプレート既定の `package.json`・`CLAUDE.md` に加えて `src/config.ts`・`src/server.ts` がある。設定値の根拠として挙げたもので内容は妥当。機械チェックの合否には影響しない。
-- `docs/05-backend/runtime-requirements.md` の「参照元」に、テンプレート既定の `package.json`・`docs/05-backend/persistence.md` に加えて `src/config.ts`・`src/db.ts` がある。表の「根拠」列と対応しており内容は妥当。
-- `docs/05-backend/sequences.md` で SEQ-2（POST）のみ入力検証（400）の分岐を持ち、SEQ-3（PATCH）は持たない。openapi.yaml が POST に 400 を定義し PATCH に定義しないことと整合しており、誤りではない。
+- 重大度: 中。場所: `src/routes/todos.ts` の L20（POST の 400）、L35（PATCH の 404）、L46（DELETE の 404）。反する規則: 構成規約（`CLAUDE.md`）の 3「書き方」が「エラー応答は…本文を `src/errors.ts` の `errorBody` で作り、`c.json(errorBody(…), <ステータス>)` で返す」と定める。確かめた事実: 3 か所とも `errorBody(...)` を呼ばず、`{ code: "...", message: "..." }` のオブジェクトリテラルを直接 `c.json(...)` に渡している。`errorBody` は `{ code, message }` を返すため応答本文の形は同じで、API の試験（API-2、API-3、API-4）と `src/app.test.ts` は合格し判定材料は誤らない。`src/app.ts` の `notFound`（L19）と `onError`（L22）は `errorBody(...)` を使っており、ルートの 3 か所だけ生成の経路が規約と異なる。
 
-整合・準拠の確認では、節構成はテンプレートに一致し記入欄の残りなし、シーケンス（SEQ-1〜4）が全 API（API-1〜4）を網羅、永続化のスキーマがデータモデル概形の ENT-1 と実マイグレーションに一致、API テスト結果の試験名が実コードと一致、設定値が `src/config.ts` の既定値と一致、秘密情報の値の記載なし、を確認した。
+整合・準拠の確認では、節構成はテンプレートに一致し記入欄の残りなし、シーケンス（SEQ-1〜SEQ-4）が全 API（API-1〜API-4）を網羅、永続化のスキーマ（todoId / todoTitle / todoCompleted、型 INTEGER / TEXT / INTEGER）がデータモデル概形の ENT-1 と `migrations/0001-create-todos.sql` に一致、API テスト結果の試験名と結果が `test/api/` の 4 ファイルと一致、設定値（`PORT`、`CORS_ORIGIN`、`DATABASE_PATH`）が `src/config.ts` の既定値と一致、API の試験（`test/api/API-<n>.test.ts`）と単体試験（試験名に `API-<n>` を付けない）の分担、未定義の経路（404）と想定外のエラー（500）を `src/app.test.ts` で確認、層の分離（routes / services / repositories）・`create<リソース>Routes(db)` の関数形・相対 import の `.ts` 拡張子・SQL のプレースホルダ（`?`）・enum / namespace の不使用、秘密情報の値の記載なし、を確認した。
 
 ## 人の判定
 
-- 判定: Go
-- 判定者: kokko333
-- 日付: 2026-12-01
-- 条件: なし
-- 理由: PoC の自走のための事前一括承認（2026-11-30）
+- 判定: {{Go / 条件付き Go / 保留 / No-Go}}
+- 判定者: {{GitHub アカウント}}
+- 日付: {{YYYY-MM-DD}}
+- 条件: {{条件付き Go の条件、なければ「なし」}}
+- 理由: {{判定の理由}}
 
 ## 引き渡し物
 

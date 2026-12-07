@@ -8,15 +8,15 @@
   "gate": "GATE-5",
   "title": "BE 完了",
   "mode": "artifacts",
-  "checkedAt": "2026-12-01T12:23:28.316Z",
-  "commit": "1d3dc9ced2574edeb23e2c8b5ebde9e891247d94",
+  "checkedAt": "2026-12-07T17:46:01.646Z",
+  "commit": "c0d3037aff9dba471bee935c62f0378d0cacf9e4",
   "dirty": false,
   "rules": "stage-5.json",
   "passed": true,
   "artifactsPassed": true,
   "decision": null,
   "summary": {
-    "checks": 14,
+    "checks": 15,
     "failed": 0,
     "skipped": 0,
     "errors": 0,
@@ -116,6 +116,12 @@
     {
       "id": "coverage:api-test",
       "title": "全 API に試験の結果",
+      "status": "pass",
+      "findings": []
+    },
+    {
+      "id": "coverage:api-local-run",
+      "title": "全 API に呼び出しの例",
       "status": "pass",
       "findings": []
     }
