@@ -192,11 +192,6 @@
       }
     ],
     "decisionKey": "判定",
-    "decisionsRequiringPass": ["Go", "条件付き Go"],
-    "handoff": [
-      "docs/01-planning/concept.md",
-      "docs/01-planning/constraints.md",
-      "docs/01-planning/plan-path.md"
-    ]
+    "decisionsRequiringPass": ["Go", "条件付き Go"]
   }
 }

@@ -113,7 +113,6 @@
       }
     ],
     "decisionKey": "判定",
-    "decisionsRequiringPass": ["Go", "条件付き Go"],
-    "handoff": [".", "docs/06-integration/inputs.md", "docs/06-integration/e2e-results.md"]
+    "decisionsRequiringPass": ["Go", "条件付き Go"]
   }
 }
