@@ -1,5 +1,6 @@
 import type { DatabaseSync } from "node:sqlite";
 import { Hono } from "hono";
+import { errorBody } from "../errors.ts";
 import { createTodo, deleteTodo, listTodos, updateTodo } from "../services/todos.ts";
 
 /** /todos のルート */
@@ -17,7 +18,7 @@ export function createTodoRoutes(db: DatabaseSync) {
         const body = await c.req.json().catch(() => null);
         const todoTitle = (body as { todoTitle?: unknown } | null)?.todoTitle;
         if (typeof todoTitle !== "string" || todoTitle.trim() === "") {
-          return c.json({ code: "VALIDATION_ERROR", message: "タスク名を入力してください" }, 400);
+          return c.json(errorBody("VALIDATION_ERROR", "タスク名を入力してください"), 400);
         }
         // 入力が妥当: サービス → リポジトリ → データベース
         const todo = createTodo(db, todoTitle);
