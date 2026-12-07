@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { openDatabase } from "../db.ts";
-import { createTodo, updateTodo } from "./todos.ts";
+import { createTodo, deleteTodo, updateTodo } from "./todos.ts";
 
 describe("createTodo", () => {
   it("作成したタスクを未完了（todoCompleted が false）で返す", () => {
@@ -41,6 +41,32 @@ describe("updateTodo", () => {
     const db = openDatabase(":memory:");
     const updated = updateTodo(db, 999, true);
     expect(updated).toBeNull();
+    db.close();
+  });
+});
+
+describe("deleteTodo", () => {
+  it("対象のタスクを削除して true を返す", () => {
+    const db = openDatabase(":memory:");
+    const todo = createTodo(db, "牛乳を買う");
+    const deleted = deleteTodo(db, todo.todoId);
+    expect(deleted).toBe(true);
+    db.close();
+  });
+
+  it("削除したタスクを todos から取り除く", () => {
+    const db = openDatabase(":memory:");
+    const todo = createTodo(db, "牛乳を買う");
+    deleteTodo(db, todo.todoId);
+    const rows = db.prepare("SELECT todoId FROM todos").all();
+    expect(rows).toEqual([]);
+    db.close();
+  });
+
+  it("対象のタスクが無ければ false を返す", () => {
+    const db = openDatabase(":memory:");
+    const deleted = deleteTodo(db, 999);
+    expect(deleted).toBe(false);
     db.close();
   });
 });
