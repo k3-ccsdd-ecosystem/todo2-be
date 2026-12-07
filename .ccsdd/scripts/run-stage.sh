@@ -20,11 +20,16 @@
 #
 # 環境変数: CCSDD_MAX_TURNS（既定は skill の SKILL.md の metadata.ccsdd-max-turns、無ければ 50）、
 #   CCSDD_MODEL（既定 opus）、CCSDD_DRY_RUN=1（起動せずにコマンドを表示）
+# 引数が対話の入口なら（skill の SKILL.md の metadata.ccsdd-dialog-entries に宣言した「<小項目 ID>:<入口の語>」と、
+# 小項目 ID とその後の引数全体が一致するとき）、claude を起動せずに、対話で入力する入口の行を表示して止まる。
+# 小項目の機械チェックと結果 JSON の記録は行わない（L205、L206）。
 # 終了コード:
 #   0   claude が成功し、小項目の機械チェックが合格（判定の小項目と skill 名での起動は claude の成功だけ）
 #   2   引数の誤り、または機械チェックを実行できない
+#   3   引数が対話の入口のため、claude を起動せずに止まった（入口の行を表示する）
 #   4   claude は成功したが、小項目の機械チェックが不合格
-#   他  claude の終了コード（claude が失敗した）
+#   他  claude の終了コード（claude が失敗した）。上限のターン数に達した起動（結果の種類が error_max_turns）も
+#       失敗で、claude が 0 で終わっていれば 1（L162）
 #   permission_denials は終了コードに含めない（成果物ができたかは機械チェックで判断する）
 set -euo pipefail
 
@@ -34,7 +39,7 @@ die() {
 }
 
 usage() {
-  sed -n '2,28p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
+  sed -n '2,33p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2
   exit 2
 }
 
@@ -75,6 +80,21 @@ else
 fi
 prompt="/$skill${args:+ $args}"
 
+# 対話の入口（L205、L206）: 最初の語（小項目 ID）と残りの全体が、skill の宣言した入口と一致すれば claude を起動しない
+entries="$(grep -E -m 1 '^[[:space:]]*ccsdd-dialog-entries:' ".claude/skills/$skill/SKILL.md" | sed -E 's/^[^:]*:[[:space:]]*"?([^"]*)"?.*$/\1/' || true)"
+if [ -n "$entries" ] && [[ "$args" == *" "* ]]; then
+  entry_id="${args%% *}"
+  entry_word="${args#* }"
+  for entry in $entries; do
+    if [ "$entry" = "$entry_id:$entry_word" ]; then
+      echo "run-stage: 「$entry_word」は対話の入口で、人に尋ねられないヘッドレスの起動では行わない。claude を起動せずに止まる（L205）"
+      echo "製品リポジトリのクローンのルートで Claude Code を対話で始め、メッセージの行頭に次の行を入力する:"
+      echo "/$skill $entry_id $entry_word"
+      exit 3
+    fi
+  done
+fi
+
 # 上限のターン数: CCSDD_MAX_TURNS、無ければ skill の metadata.ccsdd-max-turns、無ければ 50（L30）
 skill_turns="$(grep -E -m 1 '^[[:space:]]*ccsdd-max-turns:' ".claude/skills/$skill/SKILL.md" | sed -E 's/^[^:]*:[[:space:]]*"?([^"[:space:]]*)"?.*$/\1/' || true)"
 if [ -n "${CCSDD_MAX_TURNS:-}" ]; then
@@ -113,10 +133,10 @@ MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*' claude -p "$prompt" \
 code=$?
 set -e
 
-node - "$out" "$code" "$stage" "$subitem" <<'JS'
+node - "$out" "$code" "$stage" "$subitem" "$max_turns" <<'JS'
 const fs = require("node:fs");
 const { spawnSync } = require("node:child_process");
-const [file, code, stage, subitem] = process.argv.slice(2);
+const [file, code, stage, subitem, maxTurns] = process.argv.slice(2);
 const text = fs.readFileSync(file, "utf8");
 let r;
 try {
@@ -127,8 +147,13 @@ try {
   process.exit(Number(code) || 1);
 }
 const denials = Array.isArray(r.permission_denials) ? r.permission_denials : [];
+// 上限に達したかは結果の種類で読み、ターン数（num_turns）を上限と比べない（L162）
+const maxTurnsHit = r.subtype === "error_max_turns";
 console.log(`結果: ${r.subtype ?? "?"}${r.is_error ? "（エラー）" : ""}`);
-console.log(`ターン数: ${r.num_turns ?? "?"}、所要: ${r.duration_ms != null ? Math.round(r.duration_ms / 1000) : "?"} 秒`);
+if (maxTurnsHit) {
+  console.log(`上限のターン数（${maxTurns}）に達して止まった。作業は途中で、最後の報告は無い`);
+}
+console.log(`ターン数（参考値）: ${r.num_turns ?? "?"}、所要: ${r.duration_ms != null ? Math.round(r.duration_ms / 1000) : "?"} 秒`);
 console.log(`total_cost_usd（参考値）: ${r.total_cost_usd ?? "?"}`);
 console.log(`permission_denials: ${denials.length}`);
 for (const d of denials) {
@@ -138,6 +163,7 @@ for (const d of denials) {
 }
 console.log(`記録: ${file}`);
 if (Number(code) !== 0) process.exit(Number(code));
+if (maxTurnsHit) process.exit(1);
 
 // 小項目の機械チェック（成果物の小項目だけ）
 if (!subitem) {
