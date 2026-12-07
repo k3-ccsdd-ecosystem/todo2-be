@@ -4,15 +4,15 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 入力記録 | `docs/04-api/inputs.md` | ea0694b5f118a28725e52d0332fd99b657b7c5ea |
-| データモデル概形 | `docs/04-api/data-model.md` | ea0694b5f118a28725e52d0332fd99b657b7c5ea |
-| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | ea0694b5f118a28725e52d0332fd99b657b7c5ea |
-| openapi.yaml | `docs/04-api/openapi.yaml` | ea0694b5f118a28725e52d0332fd99b657b7c5ea |
-| 検証結果 | `docs/04-api/contract-check.md` | ea0694b5f118a28725e52d0332fd99b657b7c5ea |
+| 入力記録 | `docs/04-api/inputs.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
+| データモデル概形 | `docs/04-api/data-model.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
+| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
+| openapi.yaml | `docs/04-api/openapi.yaml` | 158638adc1711f81d9449faa45cb98451c630ee8 |
+| 検証結果 | `docs/04-api/contract-check.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-01T07:59:18.229Z
+- 実行日時: 2026-12-07T17:05:28.686Z
 - ツール: gate-checker 0.1.0
 - 結果: 合格
 - 生データ: `gates/gate-4.result.json`
@@ -35,19 +35,15 @@
 
 ### AI レビューの所見
 
-- [中] `docs/04-api/contract-check.md`: lint のコマンドに `redocly lint docs/04-api/openapi.yaml`、モックサーバのコマンドに `npm run contract` と別々のコマンドを記載。段階 4 文書と構成規約（CLAUDE.md 6 節）では、契約の検証は雛形の `npm run contract` の 1 回の実行で lint とモックサーバの両方を確かめる前提。実際に実行したコマンドと出所が食い違う可能性がある。
-- [中] `docs/04-api/contract-check.md`: 対象コミットの一致。確認した結果、openapi.yaml の最新コミットは 597c584 で、検証結果の対象コミット（597c584）と一致しており問題なし。
-- [低] `docs/04-api/openapi.yaml`: `servers` の `url: http://localhost` にポートが無く、既定ポート 3000 とずれる。モックサーバの動作には影響しない範囲。
-- [低] `docs/04-api/data-model.md`・`docs/04-api/openapi.yaml`: 同一属性（`todoTitle` ほか）の description の表現がスキーマ間で揺れている。整合は取れており誤りではない。
-- 成果物間の整合は取れている: DRQ-1〜4 がすべて ENT-1 に対応、API-1〜4 が各 DRQ に 1 対 1 で対応、スキーマ項目名（`todoId`・`todoTitle`・`todoCompleted`）が data-model・fe 画面仕様・openapi で一致、認証なし（CST-1 根拠）と `security: []` が一致、エラー規約（400・404）と openapi の応答・`Error` スキーマが一致。
+- 重大度: 低。場所: `docs/04-api/contract-check.md`:11。反する規則: `.claude/rules/documents.md` の「実行したコマンドを書く欄」（コマンドの出力にコマンドの行があれば、その行の値をそのまま写す）。判定・次段階への影響はなし。確かめた事実: 同行は `lint のコマンド: redocly lint --format=json docs/04-api/openapi.yaml` と記載。構成規約（ルートの `CLAUDE.md` の 6 節）では `npm run contract` の出力に `lint のコマンド:` の行があり、その値をそのまま写す決まりだが、同行の値が `npm run contract` の出力の行の値か、素の Redocly CLI のコマンドかは、この成果物だけからは確認できない。
 
 ## 人の判定
 
 - 判定: Go
 - 判定者: kokko333
-- 日付: 2026-12-01
+- 日付: 2026-12-08
 - 条件: なし
-- 理由: PoC の自走のための事前一括承認（2026-11-30）。AI レビューの中程度の所見 2 件は、成果物と照らして問題でないことを確かめた（2026-12-01）
+- 理由: PoC の自走のための事前一括承認（2026-11-30）
 
 ## 引き渡し物
 

@@ -31,6 +31,8 @@ paths:
                     - todoId: 2
                       todoTitle: 資料を提出する
                       todoCompleted: true
+        "500":
+          $ref: "#/components/responses/UnexpectedError"
     post:
       operationId: createTodo
       x-ccsdd-id: API-2
@@ -61,6 +63,8 @@ paths:
                     todoCompleted: false
         "400":
           $ref: "#/components/responses/BadRequest"
+        "500":
+          $ref: "#/components/responses/UnexpectedError"
   /todos/{todoId}:
     patch:
       operationId: updateTodo
@@ -99,6 +103,8 @@ paths:
                     todoCompleted: true
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/UnexpectedError"
     delete:
       operationId: deleteTodo
       x-ccsdd-id: API-4
@@ -116,6 +122,8 @@ paths:
           description: 削除が完了した（応答本文なし）
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/UnexpectedError"
 components:
   schemas:
     Todo:
@@ -137,6 +145,7 @@ components:
       properties:
         todoTitle:
           type: string
+          minLength: 1
           description: 追加するタスクのタスク名
     TodoUpdate:
       type: object
@@ -178,3 +187,14 @@ components:
               value:
                 code: NOT_FOUND
                 message: 指定されたタスクが見つかりません
+    UnexpectedError:
+      description: 想定外のエラー
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          examples:
+            想定外のエラー:
+              value:
+                code: INTERNAL_ERROR
+                message: サーバでエラーが発生しました
