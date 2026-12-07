@@ -109,13 +109,17 @@
 | `CORS_ORIGIN` | 要求を許可する送り元（カンマ区切りで複数） | `http://localhost:5173` |
 | `DATABASE_PATH` | データベースのファイル | `:memory:` |
 
-- ヘルスチェックは `GET /health`（200 と `{"status":"ok"}`）
+- 止め方: 起動した端末で Ctrl+C（`src/server.ts` が SIGINT と SIGTERM を受けて、待ち受けとデータベースを閉じて終わる）
+- 設定値の変え方: 起動のコマンドの前に `<名前>=<値>` を付ける（bash での書き方。例: `PORT=3001 npm start`。複数なら空白で区切って並べる）
+- ヘルスチェック: `GET /health`。`curl -s http://localhost:3000/health` で、200 と `{"status":"ok"}` が返る
 - fe は http://localhost:5173 で起動し、BE の URL を設定値 `VITE_API_BASE_URL`（既定 `http://localhost:3000`）で受け取る
 
 ## 8. 雛形と core が持つファイル
 
 依存とビルド・試験・lint の設定、契約の検証とモックサーバのコマンドは雛形が持ち、AI 設定と工程の資材は core が配る。変更は雛形（template-be）か core へ Issue で依頼する。
 
-- 雛形: `CLAUDE.md`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.build.json`、`biome.json`、`vitest.config.ts`、`scripts/`、`test/contract.ts`、`test/fixtures/`、`.github/`
+- 雛形のリポジトリ: https://github.com/k3-ccsdd-ecosystem/template-be
+- 雛形: `CLAUDE.md`、`package.json`、`package-lock.json`、`tsconfig.json`、`tsconfig.build.json`、`biome.json`、`vitest.config.ts`、`scripts/`、`test/contract.ts`、`test/contract.test.ts`、`test/fixtures/`、`.gitignore`、`.gitattributes`、`.github/`
+- 雛形が骨組みを作り、実装ループが足すか直す: `src/app.ts`、`src/app.test.ts`、`src/errors.ts`、`src/server.ts`、`src/config.ts`、`src/config.test.ts`、`src/db.ts`、`src/db.test.ts`、`src/routes/health.ts`、`src/routes/health.test.ts`（core への追従の PR では写さない。取り込みは、Issue を再び開いた実装ループが行う）
 - core の配布物: `.claude/`、`.ccsdd/`（`runs/` と `inputs/` を除く）、`core.lock`
 - 取り出した入力: `.ccsdd/inputs/`
