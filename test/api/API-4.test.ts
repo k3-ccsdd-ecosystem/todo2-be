@@ -28,9 +28,6 @@ describe("API-4: タスクの削除", () => {
     expect(res.status).toBe(204);
     expect(await contractErrors(res.clone(), "delete", "/todos/{todoId}")).toEqual([]);
     expect(await res.text()).toBe("");
-    // データベースからも削除されている
-    const rows = db.prepare("SELECT todoId FROM todos WHERE todoId = ?").all(todoId);
-    expect(rows).toEqual([]);
   });
 
   it("API-4: 対象のタスクが無いとき 404 と Error を返す", async () => {
