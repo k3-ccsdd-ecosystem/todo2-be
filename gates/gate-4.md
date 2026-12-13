@@ -4,15 +4,15 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 入力記録 | `docs/04-api/inputs.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
-| データモデル概形 | `docs/04-api/data-model.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
-| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
-| openapi.yaml | `docs/04-api/openapi.yaml` | 158638adc1711f81d9449faa45cb98451c630ee8 |
-| 検証結果 | `docs/04-api/contract-check.md` | 158638adc1711f81d9449faa45cb98451c630ee8 |
+| 入力記録 | `docs/04-api/inputs.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
+| データモデル概形 | `docs/04-api/data-model.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
+| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
+| openapi.yaml | `docs/04-api/openapi.yaml` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
+| 検証結果 | `docs/04-api/contract-check.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-07T17:05:28.686Z
+- 実行日時: 2026-12-13T19:40:23.911Z
 - ツール: gate-checker 0.1.0
 - 結果: 合格
 - 生データ: `gates/gate-4.result.json`
@@ -35,15 +35,15 @@
 
 ### AI レビューの所見
 
-- 重大度: 低。場所: `docs/04-api/contract-check.md`:11。反する規則: `.claude/rules/documents.md` の「実行したコマンドを書く欄」（コマンドの出力にコマンドの行があれば、その行の値をそのまま写す）。判定・次段階への影響はなし。確かめた事実: 同行は `lint のコマンド: redocly lint --format=json docs/04-api/openapi.yaml` と記載。構成規約（ルートの `CLAUDE.md` の 6 節）では `npm run contract` の出力に `lint のコマンド:` の行があり、その値をそのまま写す決まりだが、同行の値が `npm run contract` の出力の行の値か、素の Redocly CLI のコマンドかは、この成果物だけからは確認できない。
+指摘なし
 
 ## 人の判定
 
-- 判定: Go
-- 判定者: kokko333
-- 日付: 2026-12-08
-- 条件: なし
-- 理由: PoC の自走のための事前一括承認（2026-11-30）
+- 判定: {{Go / 条件付き Go / 保留 / No-Go}}
+- 判定者: {{GitHub アカウント}}
+- 日付: {{YYYY-MM-DD}}
+- 条件: {{条件付き Go の条件、なければ「なし」}}
+- 理由: {{判定の理由}}
 
 ## 引き渡し物
 
