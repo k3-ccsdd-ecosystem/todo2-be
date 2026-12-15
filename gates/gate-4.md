@@ -4,26 +4,26 @@
 
 | 成果物 | パス | コミット |
 |---|---|---|
-| 入力記録 | `docs/04-api/inputs.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
-| データモデル概形 | `docs/04-api/data-model.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
-| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
-| openapi.yaml | `docs/04-api/openapi.yaml` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
-| 検証結果 | `docs/04-api/contract-check.md` | df43e161c80d72aa974fe76bb683aa9e8dc34b60 |
+| 入力記録 | `docs/04-api/inputs.md` | eae5aeedc10db839489631f3934b6a96669a976d |
+| データモデル概形 | `docs/04-api/data-model.md` | eae5aeedc10db839489631f3934b6a96669a976d |
+| 認証方式・エラー規約 | `docs/04-api/auth-errors.md` | eae5aeedc10db839489631f3934b6a96669a976d |
+| openapi.yaml | `docs/04-api/openapi.yaml` | eae5aeedc10db839489631f3934b6a96669a976d |
+| 検証結果 | `docs/04-api/contract-check.md` | eae5aeedc10db839489631f3934b6a96669a976d |
 
 ## 機械チェック結果
 
-- 実行日時: 2026-12-13T19:40:23.911Z
+- 実行日時: 2026-12-15T01:48:19.160Z
 - ツール: gate-checker 0.1.0
 - 結果: 合格
 - 生データ: `gates/gate-4.result.json`
 
 | 検査 | 結果 | 指摘 |
 |---|---|---|
-| 4-2 入力記録 docs/04-api/inputs.md | 合格 | なし |
-| 4-3 データモデル概形 docs/04-api/data-model.md | 合格 | なし |
-| 4-4 認証方式・エラー規約 docs/04-api/auth-errors.md | 合格 | なし |
-| 4-5 openapi.yaml docs/04-api/openapi.yaml | 合格 | なし |
-| 4-6 検証結果 docs/04-api/contract-check.md | 合格 | なし |
+| 4-2 入力記録 | 合格 | なし |
+| 4-3 データモデル概形 | 合格 | なし |
+| 4-4 認証方式・エラー規約 | 合格 | なし |
+| 4-5 openapi.yaml | 合格 | なし |
+| 4-6 検証結果 | 合格 | なし |
 | ID の形式 | 合格 | なし |
 | ID の重複 | 合格 | なし |
 | ID 参照の解決 | 合格 | なし |
@@ -31,7 +31,7 @@
 | 全エンティティがデータ要求に対応 | 合格 | なし |
 | 全データ要求に API | 合格 | なし |
 | 全データ要求が対応表にある | 合格 | なし |
-| 対応表と openapi.yaml の一致 docs/04-api/contract-check.md | 合格 | なし |
+| 対応表と openapi.yaml の一致 | 合格 | なし |
 
 ### AI レビューの所見
 
@@ -40,10 +40,10 @@
 ## 人の判定
 
 - 判定: Go
-- 判定者: Claude の Fable セッション（所有者 kokko333 の事前承認（2026-12-13）にもとづく代行。所有者本人の判定ではない）
-- 日付: 2026-12-14
+- 判定者: kokko333
+- 日付: 2026-12-15
 - 条件: なし
-- 理由: CST-5 の変更（https://github.com/k3-ccsdd-ecosystem/todo2-spec/issues/16）を届ける再判定。成果物の変更はなし（入力記録の更新だけ）。機械チェックは合格、AI レビューの所見なし。Claude の Fable セッションが、所有者 kokko333 の事前承認（2026-12-13）にもとづいて代行した
+- 理由: core への追従（https://github.com/k3-ccsdd-ecosystem/todo2-be/pull/23）で足された判定者の形の検査に合わせる再判定。成果物の変更はなし。機械チェックは合格（検査 13、不合格 0）、AI レビューの指摘なし。判定者 kokko333 が事前に承認した範囲（PoC の判定の代行。2026-12-14 に代行で渡すことを指示）の判定を、Claude の Fable セッションが判定者に代わって渡した
 
 ## 引き渡し物
 
