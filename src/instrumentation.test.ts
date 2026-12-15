@@ -32,4 +32,14 @@ describe("トランザクション名のミドルウェア", () => {
 
     expect(setTransactionName).toHaveBeenCalledWith("POST /todos");
   });
+
+  it("登録したルートに当たらない要求には名前を付けない", async () => {
+    const app = new Hono();
+    app.use("*", createTransactionNameMiddleware());
+    app.get("/todos/:todoId", (c) => c.text("ok"));
+
+    await app.request("/unknown/999");
+
+    expect(setTransactionName).not.toHaveBeenCalled();
+  });
 });

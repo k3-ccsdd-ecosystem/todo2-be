@@ -23,12 +23,19 @@ function loadNewRelic(): Promise<NewRelicApi | null> {
 
 /**
  * 要求に当たったルートのパターンとメソッドで New Relic のトランザクション名を付けるミドルウェア。
- * src/app.ts でルートの登録より前に登録する。実際のパス（ID などの値）は名前に使わない。
+ * src/app.ts でルートの登録より前に登録する。名前には当たったルートのパターン（例:
+ * /todos/:todoId）を使い、実際のパス（ID などの値）を使わない。登録したルートに当たらない
+ * 要求（未定義の経路）には名前を付けない（ミドルウェアだけが当たるため）。
  */
 export function createTransactionNameMiddleware(): MiddlewareHandler {
   return async (c, next) => {
     await next();
+    // ミドルウェア（method が ALL）を除き、当たった具体的なルートの最後のものを使う
+    const route = c.req.matchedRoutes.findLast((matched) => matched.method !== "ALL");
+    if (route === undefined) {
+      return;
+    }
     const newrelic = await loadNewRelic();
-    newrelic?.setTransactionName(`${c.req.method} ${c.req.routePath}`);
+    newrelic?.setTransactionName(`${route.method} ${route.path}`);
   };
 }
